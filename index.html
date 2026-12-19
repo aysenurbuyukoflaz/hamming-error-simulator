@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BLM230 Bilgisayar Mimarisi Projesi</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="container">
+        <header>
+            <h1>BLM230 Bilgisayar Mimarisi Dönem Projesi</h1>
+            <h2>Hamming Error-Correcting Code Simülatörü</h2>
+        </header>
+
+        <section class="controls-card">
+            <h3>1. Veri Uzunluğu ve Giriş Ayarları</h3>
+            <div class="bit-selector">
+                <label>Bit Uzunluğu (M): </label>
+                <button type="button" class="btn-bit active" onclick="setBitUzunlugu(8)">8 Bit</button>
+                <button type="button" class="btn-bit" onclick="setBitUzunlugu(16)">16 Bit</button>
+                <button type="button" class="btn-bit" onclick="setBitUzunlugu(32)">32 Bit</button>
+            </div>
+            
+            <div class="input-group">
+                <label for="dataInput">Saf Veri Girişi (Binary): </label>
+                <input type="text" id="dataInput" placeholder="Örn: 10110100" maxlength="8">
+                <button type="button" id="btnKodla" onclick="veriyiSistemeYukle()">Belleğe Yaz</button>
+            </div>
+            <p class="error-msg" id="inputError"></p>
+        </section>
+
+        <section class="simulation-card">
+            <h3>2. Hamming Code Donanım Akış Şeması</h3>
+            
+            <div class="flow-line">
+                <strong>Data In:</strong> <span id="lblDataIn">-</span>
+            </div>
+
+            <div class="memory-section">
+                <h4>[ Memory ] (Yapay hata oluşturmak için bitlerin üzerine tıklayın)</h4>
+                <div id="memoryGrid" class="grid-container">
+                    </div>
+            </div>
+
+            <div class="hardware-blocks">
+                <div class="block-box" id="blockCompare">Compare (Sendrom Hesaplama)</div>
+                <div class="block-box" id="blockCorrector">Corrector (Hata Düzeltici)</div>
+            </div>
+
+            <div class="output-section">
+                <div class="output-row">
+                    <strong>Sendrom Kelimesi:</strong> <span id="lblSendrom" class="code-text">-</span>
+                </div>
+                <div class="output-row">
+                    <strong>Hata Durumu:</strong> <span id="lblHataDurumu">-</span>
+                </div>
+                <div class="output-row">
+                    <strong>Error Signal:</strong> <span id="lblErrorSignal" class="signal-led">0</span>
+                </div>
+                <div class="output-row">
+                    <strong>Data Out (Düzeltilmiş):</strong> <span id="lblDataOut" class="code-text">-</span>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
